@@ -1,28 +1,47 @@
 package compilado;
-import java.io.IOException;
 
-import compilado.utils.LeerAleatorios;
+import compilado.utils.EvaluadorRendimiento;
+import java.io.IOException;
 
 public class MainCompilado {
 
-    private static int [] datos10k;
-    private static int [] datos100k;
-    private static int [] datos1M;
-
-    public static void cargarDatos() throws java.io.IOException {
-        datos10k = LeerAleatorios.leerDatos10000();
-        datos100k = LeerAleatorios.leerDatos100000();
-        datos1M = LeerAleatorios.leerDatos1000000();
-    }
-
     public static void main(String[] args) {
-
+        System.out.println("=== SISTEMA DE EVALUACIÓN DE ALGORITMOS DE ORDENAMIENTO ===\n");
+        
         try {
-            cargarDatos();
+            // Ejecutar evaluaciones de rendimiento
+            System.out.println("Iniciando evaluaciones de rendimiento...\n");
+            
+            // Evaluar 10k elementos
+            System.out.println("📊 Evaluando con 10,000 elementos...");
+            EvaluadorRendimiento.evaluarRendimiento10k();
+            
+            // Evaluar 100k elementos
+            System.out.println("📊 Evaluando con 100,000 elementos...");
+            EvaluadorRendimiento.evaluarRendimiento100k();
+            
+            // Evaluar 1M elementos
+            System.out.println("📊 Evaluando con 1,000,000 elementos...");
+            EvaluadorRendimiento.evaluarRendimiento1M();
+            
+            // Mostrar resumen de resultados
+            System.out.println("\n" + "=".repeat(60));
+            EvaluadorRendimiento.mostrarResultados();
+            System.out.println("=".repeat(60));
+            
+            // Exportar resultados a JSON
+            System.out.println("\n📁 Exportando resultados...");
+            EvaluadorRendimiento.exportarResultadosJSON();
+            
+            System.out.println("\nEvaluación completada exitosamente!");
+            System.out.println("Revisa el archivo: resultados/compilado/sort/sort_results.json");
+            
         } catch (IOException e) {
-            System.err.println("Error al leer los archivos de datos: " + e.getMessage());
-            return;
+            System.err.println("❌ Error durante la evaluación: " + e.getMessage());
+            e.printStackTrace();
+        } catch (Exception e) {
+            System.err.println("❌ Error inesperado: " + e.getMessage());
+            e.printStackTrace();
         }
     }
-
 }

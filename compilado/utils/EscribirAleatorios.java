@@ -92,6 +92,8 @@ public class EscribirAleatorios {
      */
     public static void main(String[] args) {
         try {
+            escribirNumerosAleatorios10000();
+            escribirNumerosAleatorios100000();
             escribirNumerosAleatorios1000000();
             System.out.println("Archivo generado exitosamente.");
         } catch (IOException e) {

@@ -331,7 +331,7 @@ def main():
     """
     Función principal para ejecutar las evaluaciones.
     """
-    print("🐍 EVALUADOR DE RENDIMIENTO DE ALGORITMOS DE ORDENAMIENTO - PYTHON 🐍\n")
+    print("EVALUADOR DE RENDIMIENTO DE ALGORITMOS DE ORDENAMIENTO - PYTHON\n")
     
     # Por ahora solo evaluamos 10k elementos
     evaluar_rendimiento_10k()

@@ -1,8 +1,12 @@
 package compilado.utils;
 
 import compilado.sort.*;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class EvaluadorRendimiento {
     
@@ -201,15 +205,101 @@ public class EvaluadorRendimiento {
     }
     
     /**
+     * Exporta los resultados de rendimiento a un archivo JSON
+     * @throws IOException si ocurre un error al escribir el archivo
+     */
+    public static void exportarResultadosJSON() throws IOException {
+        String rutaArchivo = "resultados/compilado/sort/sort_results.json";
+        
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(rutaArchivo))) {
+            // Obtener timestamp actual
+            LocalDateTime ahora = LocalDateTime.now();
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+            String timestamp = ahora.format(formatter);
+            
+            // Construir JSON manualmente (sin librerías externas)
+            StringBuilder json = new StringBuilder();
+            json.append("{\n");
+            json.append("  \"metadata\": {\n");
+            json.append("    \"timestamp\": \"").append(timestamp).append("\",\n");
+            json.append("    \"language\": \"Java\",\n");
+            json.append("    \"version\": \"1.0\",\n");
+            json.append("    \"description\": \"Resultados de rendimiento de algoritmos de ordenamiento\"\n");
+            json.append("  },\n");
+            json.append("  \"results\": {\n");
+            
+            // MergeSort
+            json.append("    \"MergeSort\": {\n");
+            json.append("      \"10k_elements\": ").append(resultadosMergeSort[0]).append(",\n");
+            json.append("      \"100k_elements\": ").append(resultadosMergeSort[1]).append(",\n");
+            json.append("      \"1M_elements\": ").append(resultadosMergeSort[2]).append("\n");
+            json.append("    },\n");
+            
+            // HeapSort
+            json.append("    \"HeapSort\": {\n");
+            json.append("      \"10k_elements\": ").append(resultadosHeapSort[0]).append(",\n");
+            json.append("      \"100k_elements\": ").append(resultadosHeapSort[1]).append(",\n");
+            json.append("      \"1M_elements\": ").append(resultadosHeapSort[2]).append("\n");
+            json.append("    },\n");
+            
+            // DualPivotQuickSort
+            json.append("    \"DualPivotQuickSort\": {\n");
+            json.append("      \"10k_elements\": ").append(resultadosDualPivotQuickSort[0]).append(",\n");
+            json.append("      \"100k_elements\": ").append(resultadosDualPivotQuickSort[1]).append(",\n");
+            json.append("      \"1M_elements\": ").append(resultadosDualPivotQuickSort[2]).append("\n");
+            json.append("    },\n");
+            
+            // RadixSort
+            json.append("    \"RadixSort\": {\n");
+            json.append("      \"10k_elements\": ").append(resultadosRadixSort[0]).append(",\n");
+            json.append("      \"100k_elements\": ").append(resultadosRadixSort[1]).append(",\n");
+            json.append("      \"1M_elements\": ").append(resultadosRadixSort[2]).append("\n");
+            json.append("    },\n");
+            
+            // ShakerSort
+            json.append("    \"ShakerSort\": {\n");
+            json.append("      \"10k_elements\": ").append(resultadosShakerSort[0]).append(",\n");
+            json.append("      \"100k_elements\": ").append(resultadosShakerSort[1]).append(",\n");
+            json.append("      \"1M_elements\": ").append(resultadosShakerSort[2]).append("\n");
+            json.append("    }\n");
+            
+            json.append("  },\n");
+            json.append("  \"units\": \"milliseconds\",\n");
+            json.append("  \"note\": \"Tiempos de ejecución medidos con System.nanoTime()\"\n");
+            json.append("}\n");
+            
+            // Escribir el JSON al archivo
+            writer.write(json.toString());
+            System.out.println("✓ Resultados exportados a: " + rutaArchivo);
+        }
+    }
+    
+    // Getters públicos para acceder a los resultados desde otras clases
+    public static double[] getResultadosMergeSort() { return resultadosMergeSort.clone(); }
+    public static double[] getResultadosHeapSort() { return resultadosHeapSort.clone(); }
+    public static double[] getResultadosDualPivotQuickSort() { return resultadosDualPivotQuickSort.clone(); }
+    public static double[] getResultadosRadixSort() { return resultadosRadixSort.clone(); }
+    public static double[] getResultadosShakerSort() { return resultadosShakerSort.clone(); }
+    
+    /**
      * Método main para ejecutar las evaluaciones
      */
     public static void main(String[] args) {
         System.out.println("🚀 EVALUADOR DE RENDIMIENTO DE ALGORITMOS DE ORDENAMIENTO 🚀\n");
         
-        // Por ahora solo evaluamos 10k elementos
+        // Evaluar todos los tamaños
         evaluarRendimiento10k();
+        evaluarRendimiento100k();
+        evaluarRendimiento1M();
         
         // Mostrar resultados
         mostrarResultados();
+        
+        // Exportar resultados a JSON
+        try {
+            exportarResultadosJSON();
+        } catch (IOException e) {
+            System.err.println("❌ Error al exportar resultados a JSON: " + e.getMessage());
+        }
     }
 }
