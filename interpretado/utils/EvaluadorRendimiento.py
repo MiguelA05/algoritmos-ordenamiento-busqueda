@@ -10,58 +10,20 @@ import time
 import copy
 import sys
 import os
+import json
+from datetime import datetime
 
-# Imports dinámicos para evitar problemas de Pylance
-def importar_algoritmos():
-    """Importa dinámicamente los algoritmos de ordenamiento."""
-    # Agregar la ruta de los algoritmos
-    sort_path = os.path.join(os.path.dirname(__file__), '..', 'sort')
-    if sort_path not in sys.path:
-        sys.path.insert(0, sort_path)
-    
-    try:
-        # Importar usando importlib para evitar errores de Pylance
-        import importlib.util
-        
-        # Cargar MergeSort
-        spec = importlib.util.spec_from_file_location("MergeSort", 
-            os.path.join(sort_path, "MergeSort.py"))
-        merge_module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(merge_module)
-        
-        # Cargar HeapSort
-        spec = importlib.util.spec_from_file_location("HeapSort", 
-            os.path.join(sort_path, "HeapSort.py"))
-        heap_module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(heap_module)
-        
-        # Cargar DualPivotQuickSort
-        spec = importlib.util.spec_from_file_location("DualPivotQuickSort", 
-            os.path.join(sort_path, "DualPivotQuickSort.py"))
-        dual_module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(dual_module)
-        
-        # Cargar RadixSort
-        spec = importlib.util.spec_from_file_location("RadixSort", 
-            os.path.join(sort_path, "RadixSort.py"))
-        radix_module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(radix_module)
-        
-        # Cargar ShakerSort
-        spec = importlib.util.spec_from_file_location("ShakerSort", 
-            os.path.join(sort_path, "ShakerSort.py"))
-        shaker_module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(shaker_module)
-        
-        return merge_module, heap_module, dual_module, radix_module, shaker_module
-        
-    except Exception as e:
-        print(f"Error importando algoritmos: {e}")
-        print(f"Ruta de búsqueda: {sort_path}")
-        sys.exit(1)
+# Agregar la ruta del proyecto al path para imports absolutos
+proyecto_path = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if proyecto_path not in sys.path:
+    sys.path.insert(0, proyecto_path)
 
-# Cargar los módulos
-merge_module, heap_module, dual_module, radix_module, shaker_module = importar_algoritmos()
+# Imports absolutos de los algoritmos de ordenamiento
+from interpretado.sort.MergeSort import merge_sort
+from interpretado.sort.HeapSort import heap_sort
+from interpretado.sort.DualPivotQuickSort import dual_pivot_quicksort
+from interpretado.sort.RadixSort import radix_sort
+from interpretado.sort.ShakerSort import shaker_sort
 
 # Función de conveniencia para DualPivotQuickSort
 def dual_pivot_quick_sort_wrapper(arr):
@@ -69,11 +31,11 @@ def dual_pivot_quick_sort_wrapper(arr):
     if len(arr) <= 1:
         return arr
     arr_copy = arr.copy()  # Trabajar con una copia
-    dual_module.dual_pivot_quicksort(arr_copy, 0, len(arr_copy) - 1)
+    dual_pivot_quicksort(arr_copy, 0, len(arr_copy) - 1)
     return arr_copy
 
 # Importar el módulo de lectura de datos
-from LeerAleatorios import leer_datos_10000, leer_datos_100000, leer_datos_1000000
+from interpretado.utils.LeerAleatorios import leer_datos_10000, leer_datos_100000, leer_datos_1000000
 
 
 # Listas para almacenar los resultados de tiempo en milisegundos
@@ -109,15 +71,15 @@ def medir_tiempo(datos, algoritmo):
     algoritmo_lower = algoritmo.lower()
     
     if algoritmo_lower == "mergesort":
-        resultado = merge_module.merge_sort(copia)
+        resultado = merge_sort(copia)
     elif algoritmo_lower == "heapsort":
-        resultado = heap_module.heap_sort(copia)
+        resultado = heap_sort(copia)
     elif algoritmo_lower == "dualpivotquicksort":
         resultado = dual_pivot_quick_sort_wrapper(copia)
     elif algoritmo_lower == "radixsort":
-        resultado = radix_module.radix_sort(copia)
+        resultado = radix_sort(copia)
     elif algoritmo_lower == "shakersort":
-        resultado = shaker_module.shaker_sort(copia)
+        resultado = shaker_sort(copia)
     else:
         raise ValueError(f"Algoritmo no reconocido: {algoritmo}")
     
@@ -299,6 +261,62 @@ def evaluar_rendimiento_1m():
         print(f"❌ Error al cargar los datos: {e}")
 
 
+def exportar_resultados_json():
+    """
+    Exporta los resultados de rendimiento a un archivo JSON.
+    """
+    try:
+        # Crear la estructura de datos para el JSON
+        resultados_json = {
+            "metadata": {
+                "fecha_ejecucion": datetime.now().isoformat(),
+                "lenguaje": "Python",
+                "descripcion": "Resultados de rendimiento de algoritmos de ordenamiento"
+            },
+            "resultados": {
+                "MergeSort": {
+                    "10k_elementos_ms": resultados_merge_sort[0] if resultados_merge_sort[0] != -1 else None,
+                    "100k_elementos_ms": resultados_merge_sort[1] if resultados_merge_sort[1] != -1 else None,
+                    "1M_elementos_ms": resultados_merge_sort[2] if resultados_merge_sort[2] != -1 else None
+                },
+                "HeapSort": {
+                    "10k_elementos_ms": resultados_heap_sort[0] if resultados_heap_sort[0] != -1 else None,
+                    "100k_elementos_ms": resultados_heap_sort[1] if resultados_heap_sort[1] != -1 else None,
+                    "1M_elementos_ms": resultados_heap_sort[2] if resultados_heap_sort[2] != -1 else None
+                },
+                "DualPivotQuickSort": {
+                    "10k_elementos_ms": resultados_dual_pivot_quick_sort[0] if resultados_dual_pivot_quick_sort[0] != -1 else None,
+                    "100k_elementos_ms": resultados_dual_pivot_quick_sort[1] if resultados_dual_pivot_quick_sort[1] != -1 else None,
+                    "1M_elementos_ms": resultados_dual_pivot_quick_sort[2] if resultados_dual_pivot_quick_sort[2] != -1 else None
+                },
+                "RadixSort": {
+                    "10k_elementos_ms": resultados_radix_sort[0] if resultados_radix_sort[0] != -1 else None,
+                    "100k_elementos_ms": resultados_radix_sort[1] if resultados_radix_sort[1] != -1 else None,
+                    "1M_elementos_ms": resultados_radix_sort[2] if resultados_radix_sort[2] != -1 else None
+                },
+                "ShakerSort": {
+                    "10k_elementos_ms": resultados_shaker_sort[0] if resultados_shaker_sort[0] != -1 else None,
+                    "100k_elementos_ms": resultados_shaker_sort[1] if resultados_shaker_sort[1] != -1 else None,
+                    "1M_elementos_ms": resultados_shaker_sort[2] if resultados_shaker_sort[2] != -1 else None
+                }
+            }
+        }
+        
+        # Crear el directorio si no existe
+        ruta_directorio = "resultados/interpretado/sort"
+        os.makedirs(ruta_directorio, exist_ok=True)
+        
+        # Escribir el archivo JSON
+        ruta_archivo = os.path.join(ruta_directorio, "sort_results.json")
+        with open(ruta_archivo, 'w', encoding='utf-8') as archivo:
+            json.dump(resultados_json, archivo, indent=2, ensure_ascii=False)
+        
+        print(f"✓ Resultados exportados a: {ruta_archivo}")
+        
+    except Exception as e:
+        print(f"❌ Error al exportar resultados a JSON: {e}")
+
+
 def mostrar_resultados():
     """
     Muestra los resultados almacenados en formato de tabla.
@@ -331,16 +349,19 @@ def main():
     """
     Función principal para ejecutar las evaluaciones.
     """
-    print("EVALUADOR DE RENDIMIENTO DE ALGORITMOS DE ORDENAMIENTO - PYTHON\n")
+    print("🐍 EVALUADOR DE RENDIMIENTO DE ALGORITMOS DE ORDENAMIENTO - PYTHON 🐍\n")
     
-    # Por ahora solo evaluamos 10k elementos
+    # Ejecutar evaluaciones para todos los tamaños
     evaluar_rendimiento_10k()
     evaluar_rendimiento_100k()
     evaluar_rendimiento_1m()
     
-    # Mostrar resultados
+    # Mostrar resultados en consola
     mostrar_resultados()
-
+    
+    # Exportar resultados a JSON
+    print("\n" + "="*75)
+    exportar_resultados_json()
 
 
 if __name__ == "__main__":
