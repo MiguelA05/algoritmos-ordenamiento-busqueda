@@ -1,4 +1,4 @@
-package compilado.utils;
+package utilidades_generales;
 
 import java.io.BufferedWriter;
 import java.io.FileWriter;
