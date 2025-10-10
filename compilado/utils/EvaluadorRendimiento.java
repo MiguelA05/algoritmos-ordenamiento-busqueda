@@ -150,8 +150,8 @@ public class EvaluadorRendimiento {
             int[] datos1M = LeerAleatorios.leerDatos1000000();
             System.out.println("✓ Datos cargados: " + datos1M.length + " elementos");
 
-            // Evaluar cada algoritmo
-            String[] algoritmos = {"MergeSort", "HeapSort", "DualPivotQuickSort", "RadixSort", "ShakerSort"};
+            // Evaluar cada algoritmo (No se evalua shaker sort por tiempo de ejecución alto pero se va a hacer proyecciones)
+            String[] algoritmos = {"MergeSort", "HeapSort", "DualPivotQuickSort", "RadixSort"};
             
             for (int i = 0; i < algoritmos.length; i++) {
                 String algoritmo = algoritmos[i];

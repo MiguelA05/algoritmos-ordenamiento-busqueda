@@ -218,8 +218,8 @@ def evaluar_rendimiento_1m():
         # Cargar datos de 1M elementos
         datos_1m = leer_datos_1000000()
         print(f"✓ Datos cargados: {len(datos_1m):,} elementos")
-        
-        algoritmos = ["MergeSort", "HeapSort", "DualPivotQuickSort", "RadixSort", "ShakerSort"]
+        # Se va a hacer la evaluación sin shaker sort por su tiempo de ejecución alto pero se va a hacer proyecciones
+        algoritmos = ["MergeSort", "HeapSort", "DualPivotQuickSort", "RadixSort"]
         
         for i, algoritmo in enumerate(algoritmos):
             print(f"Evaluando {algoritmo}... ", end="", flush=True)
