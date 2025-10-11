@@ -33,7 +33,7 @@ class GeneradorGraficos:
         self.color_python = '#4A90E2'    # Azul (Python)
         
         # Crear directorio de salida si no existe
-        os.makedirs("graficos/output", exist_ok=True)
+        os.makedirs("graficos/output_sort", exist_ok=True)
     
     def cargar_datos(self):
         """Carga los datos JSON de ambos lenguajes."""
@@ -94,7 +94,8 @@ class GeneradorGraficos:
                 tiempo_python = self.datos_python["resultados"][algoritmo].get(campo_tiempo1)
             
             # Solo incluir si ambos tiempos están disponibles y no son None
-            if tiempo_java is not None and tiempo_python is not None:
+            if (tiempo_java is not None and tiempo_python is not None
+                and tiempo_java > 0 and tiempo_python > 0):
                 tiempos_java.append(tiempo_java)
                 tiempos_python.append(tiempo_python)
                 algoritmos_validos.append(algoritmo)
@@ -147,7 +148,7 @@ class GeneradorGraficos:
         plt.tight_layout()
         
         # Guardar el gráfico
-        nombre_archivo = f"graficos/output/comparacion_{tamaño}_elementos.png"
+        nombre_archivo = f"graficos/output_sort/comparacion_{tamaño}_elementos.png"
         plt.savefig(nombre_archivo, dpi=300, bbox_inches='tight')
         plt.close()
         
@@ -191,7 +192,7 @@ class GeneradorGraficos:
                 ax.legend()
         
         plt.tight_layout()
-        nombre_archivo = "graficos/output/comparacion_completa.png"
+        nombre_archivo = "graficos/output_sort/comparacion_completa.png"
         plt.savefig(nombre_archivo, dpi=300, bbox_inches='tight')
         plt.close()
         
@@ -245,7 +246,7 @@ class GeneradorGraficos:
         self.mostrar_estadisticas()
         
         print(f"\n✅ ¡Todos los gráficos generados exitosamente!")
-        print(f"📁 Revisa la carpeta: graficos/output/")
+        print(f"📁 Revisa la carpeta: graficos/output_sort/")
 
 
 def main():
