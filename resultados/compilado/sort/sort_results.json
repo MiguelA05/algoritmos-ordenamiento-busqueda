@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "timestamp": "2025-10-10 20:12:05",
+    "language": "Java",
+    "version": "1.0",
+    "description": "Resultados de rendimiento de algoritmos de ordenamiento"
+  },
+  "resultados": {
+    "MergeSort": {
+      "10k_elements": 2.48375,
+      "100k_elements": 14.604417,
+      "1M_elements": 89.288166
+    },
+    "HeapSort": {
+      "10k_elements": 1.557958,
+      "100k_elements": 7.5785,
+      "1M_elements": 83.776333
+    },
+    "DualPivotQuickSort": {
+      "10k_elements": 1.101875,
+      "100k_elements": 4.401416,
+      "1M_elements": 62.652042
+    },
+    "RadixSort": {
+      "10k_elements": 1.814291,
+      "100k_elements": 4.189375,
+      "1M_elements": 27.244209
+    },
+    "ShakerSort": {
+      "10k_elements": 26.570875,
+      "100k_elements": 5239.273083,
+      "1M_elements": 0.0
+    }
+  },
+  "units": "milliseconds",
+  "note": "Tiempos de ejecución medidos con System.nanoTime()"
+}

@@ -10,18 +10,18 @@ public class MainCompilado {
         
         try {
             // Ejecutar evaluaciones de rendimiento
-            System.out.println("Iniciando evaluaciones de rendimiento...\n");
+            System.out.println("Iniciando evaluaciones de rendimiento en Lenguaje Compilado...\n");
             
             // Evaluar 10k elementos
-            System.out.println("📊 Evaluando con 10,000 elementos...");
+            System.out.println("Evaluando con 10,000 elementos...");
             EvaluadorRendimiento.evaluarRendimiento10k();
             
             // Evaluar 100k elementos
-            System.out.println("📊 Evaluando con 100,000 elementos...");
+            System.out.println("Evaluando con 100,000 elementos...");
             EvaluadorRendimiento.evaluarRendimiento100k();
             
             // Evaluar 1M elementos
-            System.out.println("📊 Evaluando con 1,000,000 elementos...");
+            System.out.println("Evaluando con 1,000,000 elementos...");
             EvaluadorRendimiento.evaluarRendimiento1M();
             
             // Mostrar resumen de resultados
@@ -30,7 +30,7 @@ public class MainCompilado {
             System.out.println("=".repeat(60));
             
             // Exportar resultados a JSON
-            System.out.println("\n📁 Exportando resultados...");
+            System.out.println("\nExportando resultados...");
             EvaluadorRendimiento.exportarResultadosJSON();
             
             System.out.println("\nEvaluación completada exitosamente!");
