@@ -226,7 +226,7 @@ public class EvaluadorRendimiento {
             json.append("    \"version\": \"1.0\",\n");
             json.append("    \"description\": \"Resultados de rendimiento de algoritmos de ordenamiento\"\n");
             json.append("  },\n");
-            json.append("  \"resultados\": {\n");
+            json.append("  \"results\": {\n");
             
             // MergeSort
             json.append("    \"MergeSort\": {\n");

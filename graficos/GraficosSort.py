@@ -72,7 +72,7 @@ class GeneradorGraficos:
         Returns:
             tuple: (tiempos_java, tiempos_python, algoritmos_validos)
         """
-        campo_tiempo = f"{tamaño}_elementos_ms"
+        campo_tiempo = f"{tamaño}_elements"
         tiempos_java = []
         tiempos_python = []
         algoritmos_validos = []
@@ -81,9 +81,9 @@ class GeneradorGraficos:
             # Obtener tiempo de Java
             tiempo_java = None
             if (self.datos_java and 
-                "resultados" in self.datos_java and 
-                algoritmo in self.datos_java["resultados"]):
-                tiempo_java = self.datos_java["resultados"][algoritmo].get(campo_tiempo)
+                "results" in self.datos_java and 
+                algoritmo in self.datos_java["results"]):
+                tiempo_java = self.datos_java["results"][algoritmo].get(campo_tiempo)
             
             # Obtener tiempo de Python
             tiempo_python = None
