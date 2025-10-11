@@ -29,23 +29,28 @@ public class EvaluadorRendimiento {
         int[] copia = Arrays.copyOf(datos, datos.length);
         
         // Iniciar medición de tiempo
-        long tiempoInicio = System.nanoTime();
+        long tiempoInicio;;
         
         // Ejecutar el algoritmo correspondiente
         switch (algoritmo.toLowerCase()) {
             case "mergesort":
+                tiempoInicio = System.nanoTime();
                 MergeSort.mergeSort(copia);
                 break;
             case "heapsort":
+                tiempoInicio = System.nanoTime();  
                 HeapSort.heapSort(copia);
                 break;
             case "dualpivotquicksort":
+                tiempoInicio = System.nanoTime();
                 DualPivotQuickSort.dualPivotQuickSort(copia, 0, copia.length - 1);
                 break;
             case "radixsort":
+                tiempoInicio = System.nanoTime();
                 RadixSort.radixSort(copia);
                 break;
             case "shakersort":
+                tiempoInicio = System.nanoTime();
                 ShakerSort.shakerSort(copia);
                 break;
             default:

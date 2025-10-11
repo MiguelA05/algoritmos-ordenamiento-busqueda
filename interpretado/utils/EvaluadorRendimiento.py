@@ -65,20 +65,25 @@ def medir_tiempo(datos, algoritmo):
     copia = copy.deepcopy(datos)
     
     # Iniciar medición de tiempo usando time.perf_counter() para alta precisión
-    tiempo_inicio = time.perf_counter()
+    tiempo_inicio
     
     # Ejecutar el algoritmo correspondiente
     algoritmo_lower = algoritmo.lower()
     
     if algoritmo_lower == "mergesort":
+        tiempo_inicio = time.perf_counter()
         resultado = merge_sort(copia)
     elif algoritmo_lower == "heapsort":
+        tiempo_inicio = time.perf_counter()
         resultado = heap_sort(copia)
     elif algoritmo_lower == "dualpivotquicksort":
+        tiempo_inicio = time.perf_counter()
         resultado = dual_pivot_quick_sort_wrapper(copia)
     elif algoritmo_lower == "radixsort":
+        tiempo_inicio = time.perf_counter()
         resultado = radix_sort(copia)
     elif algoritmo_lower == "shakersort":
+        tiempo_inicio = time.perf_counter()
         resultado = shaker_sort(copia)
     else:
         raise ValueError(f"Algoritmo no reconocido: {algoritmo}")
