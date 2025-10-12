@@ -39,7 +39,7 @@ def main():
     Función principal que coordina toda la evaluación de rendimiento.
     Equivalente al MainCompilado.java - ejecuta todas las evaluaciones automáticamente.
     """
-    print("🐍 EVALUADOR DE RENDIMIENTO DE ALGORITMOS DE ORDENAMIENTO - PYTHON 🐍\n")
+    print("EVALUADOR DE RENDIMIENTO DE ALGORITMOS DE ORDENAMIENTO - PYTHON\n")
     
     try:
         
