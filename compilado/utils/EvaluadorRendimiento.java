@@ -286,25 +286,4 @@ public class EvaluadorRendimiento {
     public static double[] getResultadosRadixSort() { return resultadosRadixSort.clone(); }
     public static double[] getResultadosShakerSort() { return resultadosShakerSort.clone(); }
     
-    /**
-     * Método main para ejecutar las evaluaciones
-     */
-    public static void main(String[] args) {
-        System.out.println("🚀 EVALUADOR DE RENDIMIENTO DE ALGORITMOS DE ORDENAMIENTO 🚀\n");
-        
-        // Evaluar todos los tamaños
-        evaluarRendimiento10k();
-        evaluarRendimiento100k();
-        evaluarRendimiento1M();
-        
-        // Mostrar resultados
-        mostrarResultados();
-        
-        // Exportar resultados a JSON
-        try {
-            exportarResultadosJSON();
-        } catch (IOException e) {
-            System.err.println("❌ Error al exportar resultados a JSON: " + e.getMessage());
-        }
-    }
 }

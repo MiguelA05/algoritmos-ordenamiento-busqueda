@@ -23,6 +23,17 @@ from utils.EvaluadorRendimiento import (
 )
 
 
+def realizarWarmUp():
+    with open(os.devnull, "w") as fnull:
+        old_stdout = sys.stdout
+        try:
+            sys.stdout = fnull
+            evaluar_rendimiento_10k()
+            evaluar_rendimiento_100k()
+            evaluar_rendimiento_1m()
+        finally:
+            sys.stdout = old_stdout
+            
 def main():
     """
     Función principal que coordina toda la evaluación de rendimiento.
@@ -31,6 +42,12 @@ def main():
     print("🐍 EVALUADOR DE RENDIMIENTO DE ALGORITMOS DE ORDENAMIENTO - PYTHON 🐍\n")
     
     try:
+        
+        # Warm-up para mitigar efectos de JIT y caché
+        realizarWarmUp()
+        # ==========================
+        # 🚀 EJECUCIÓN REAL DE PRUEBAS
+        # ==========================
         # Ejecutar evaluaciones para todos los tamaños
         evaluar_rendimiento_10k()
         evaluar_rendimiento_100k()

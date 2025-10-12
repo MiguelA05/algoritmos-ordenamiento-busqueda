@@ -65,7 +65,7 @@ def medir_tiempo(datos, algoritmo):
     copia = copy.deepcopy(datos)
     
     # Iniciar medición de tiempo usando time.perf_counter() para alta precisión
-    tiempo_inicio
+    tiempo_inicio = 0.0
     
     # Ejecutar el algoritmo correspondiente
     algoritmo_lower = algoritmo.lower()
@@ -348,26 +348,3 @@ def mostrar_resultados():
     
     print(f"{'ShakerSort':<22} {formatear_tiempo(resultados_shaker_sort[0]):<15} "
           f"{formatear_tiempo(resultados_shaker_sort[1]):<15} {formatear_tiempo(resultados_shaker_sort[2]):<15}")
-
-
-def main():
-    """
-    Función principal para ejecutar las evaluaciones.
-    """
-    print("🐍 EVALUADOR DE RENDIMIENTO DE ALGORITMOS DE ORDENAMIENTO - PYTHON 🐍\n")
-    
-    # Ejecutar evaluaciones para todos los tamaños
-    evaluar_rendimiento_10k()
-    evaluar_rendimiento_100k()
-    evaluar_rendimiento_1m()
-    
-    # Mostrar resultados en consola
-    mostrar_resultados()
-    
-    # Exportar resultados a JSON
-    print("\n" + "="*75)
-    exportar_resultados_json()
-
-
-if __name__ == "__main__":
-    main()

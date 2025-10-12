@@ -2,6 +2,8 @@ package compilado;
 
 import compilado.utils.EvaluadorRendimiento;
 import java.io.IOException;
+import java.io.OutputStream;
+import java.io.PrintStream;
 
 public class MainCompilado {
 
@@ -9,6 +11,10 @@ public class MainCompilado {
         System.out.println("=== SISTEMA DE EVALUACIÓN DE ALGORITMOS DE ORDENAMIENTO ===\n");
         
         try {
+
+            // Realizar warm-up para optimización de la JVM
+            realizarWarmUp();
+
             // Ejecutar evaluaciones de rendimiento
             System.out.println("Iniciando evaluaciones de rendimiento en Lenguaje Compilado...\n");
             
@@ -43,5 +49,25 @@ public class MainCompilado {
             System.err.println("❌ Error inesperado: " + e.getMessage());
             e.printStackTrace();
         }
+    }
+
+    /**
+     * Realiza un warm-up ejecutando los algoritmos de ordenamiento sin medir tiempo.
+     * Esto ayuda a que la JVM optimice el código antes de las mediciones reales.
+     */
+    public static void realizarWarmUp() {
+
+        System.out.println("Realizando warm-up\n");
+
+        PrintStream originalOut = System.out; // guardar salida original
+        System.setOut(new PrintStream(new OutputStream() {
+            public void write(int b) {} // no hace nada
+        }));
+
+        EvaluadorRendimiento.evaluarRendimiento10k();
+        EvaluadorRendimiento.evaluarRendimiento100k();
+        EvaluadorRendimiento.evaluarRendimiento1M();
+
+        System.setOut(originalOut); // restaurar salida original
     }
 }
