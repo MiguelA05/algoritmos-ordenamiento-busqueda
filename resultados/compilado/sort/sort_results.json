@@ -1,34 +1,34 @@
 {
   "metadata": {
-    "timestamp": "2025-10-10 21:14:17",
+    "timestamp": "2025-10-11 22:59:01",
     "language": "Java",
     "version": "1.0",
     "description": "Resultados de rendimiento de algoritmos de ordenamiento"
   },
   "results": {
     "MergeSort": {
-      "10k_elements": 1.694292,
-      "100k_elements": 22.012417,
-      "1M_elements": 88.032708
+      "10k_elements": 0.587459,
+      "100k_elements": 8.259709,
+      "1M_elements": 87.609166
     },
     "HeapSort": {
-      "10k_elements": 1.564041,
-      "100k_elements": 7.773625,
-      "1M_elements": 83.375291
+      "10k_elements": 0.718292,
+      "100k_elements": 7.31825,
+      "1M_elements": 88.712875
     },
     "DualPivotQuickSort": {
-      "10k_elements": 1.125667,
-      "100k_elements": 4.037209,
-      "1M_elements": 48.5595
+      "10k_elements": 0.339,
+      "100k_elements": 4.32175,
+      "1M_elements": 51.917
     },
     "RadixSort": {
-      "10k_elements": 1.596292,
-      "100k_elements": 3.010833,
-      "1M_elements": 19.152375
+      "10k_elements": 0.187917,
+      "100k_elements": 1.833333,
+      "1M_elements": 18.797916
     },
     "ShakerSort": {
-      "10k_elements": 28.870125,
-      "100k_elements": 5441.847,
+      "10k_elements": 30.785209,
+      "100k_elements": 5541.234042,
       "1M_elements": 0.0
     }
   },

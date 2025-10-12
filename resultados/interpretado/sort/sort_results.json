@@ -1,33 +1,33 @@
 {
   "metadata": {
-    "fecha_ejecucion": "2025-10-10T20:19:27.621681",
+    "fecha_ejecucion": "2025-10-11T23:08:37.927237",
     "lenguaje": "Python",
     "descripcion": "Resultados de rendimiento de algoritmos de ordenamiento"
   },
   "resultados": {
     "MergeSort": {
-      "10k_elementos_ms": 14.952499999999997,
-      "100k_elementos_ms": 178.16541699999976,
-      "1M_elementos_ms": 2194.146750000016
+      "10k_elementos_ms": 15.59337499998037,
+      "100k_elementos_ms": 183.3903329999771,
+      "1M_elementos_ms": 2291.06308300004
     },
     "HeapSort": {
-      "10k_elementos_ms": 21.148416999999995,
-      "100k_elementos_ms": 271.14875000000006,
-      "1M_elementos_ms": 3855.498124999997
+      "10k_elementos_ms": 22.102375000031316,
+      "100k_elementos_ms": 278.2938750000312,
+      "1M_elementos_ms": 4041.30029199996
     },
     "DualPivotQuickSort": {
-      "10k_elementos_ms": 7.4687499999999964,
-      "100k_elementos_ms": 87.8548750000001,
-      "1M_elementos_ms": 1108.0583340000203
+      "10k_elementos_ms": 8.090542000047662,
+      "100k_elementos_ms": 90.09954100002915,
+      "1M_elementos_ms": 1157.1881250000615
     },
     "RadixSort": {
-      "10k_elementos_ms": 13.258958000000002,
-      "100k_elementos_ms": 133.87475000000038,
-      "1M_elementos_ms": 2155.119291999995
+      "10k_elementos_ms": 13.803042000006371,
+      "100k_elementos_ms": 140.98112499999615,
+      "1M_elementos_ms": 2422.2115840000242
     },
     "ShakerSort": {
-      "10k_elementos_ms": 2440.0695419999997,
-      "100k_elementos_ms": 245503.309916,
+      "10k_elementos_ms": 2460.6759579999675,
+      "100k_elementos_ms": 252446.27770799998,
       "1M_elementos_ms": 0.0
     }
   }
