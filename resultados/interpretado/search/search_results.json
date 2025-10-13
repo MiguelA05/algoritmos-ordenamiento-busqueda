@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "fecha_ejecucion": "2025-10-13T17:50:07.051813",
+    "lenguaje": "Python",
+    "descripcion": "Resultados de rendimiento de algoritmos de busqueda"
+  },
+  "resultados": {
+    "BinarySearch": {
+      "10k_elementos_ms": 0.03469999865046702,
+      "100k_elementos_ms": 0.027499998395796865,
+      "1M_elementos_ms": 0.02179999864893034
+    },
+    "BusquedaTernaria": {
+      "10k_elementos_ms": 0.014199998986441642,
+      "100k_elementos_ms": 0.019900002371286973,
+      "1M_elementos_ms": 0.040499999158782884
+    },
+    "JumpSearch": {
+      "10k_elementos_ms": 0.11349999840604141,
+      "100k_elementos_ms": 0.10900000052060932,
+      "1M_elementos_ms": 0.4623000022547785
+    }
+  }
+}

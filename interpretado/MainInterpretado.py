@@ -24,6 +24,7 @@ from utils.EvaluadorRendimiento import (
 
 
 def realizarWarmUp():
+    print("Realizando warm-up\n")
     with open(os.devnull, "w") as fnull:
         old_stdout = sys.stdout
         try:
@@ -52,6 +53,8 @@ def main():
         evaluar_rendimiento_10k()
         evaluar_rendimiento_100k()
         evaluar_rendimiento_1m()
+
+        print("2")
         
         # Mostrar resumen de resultados
         mostrar_resultados()

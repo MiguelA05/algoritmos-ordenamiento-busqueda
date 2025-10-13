@@ -135,7 +135,7 @@ def evaluar_rendimiento_10k():
                 print(f"{tiempo:.2f} ms")
                 
             except Exception as e:
-                print(f"❌ Error: {e}")
+                print(f"Error: {e}")
                 # Almacenar -1 para indicar error
                 if i == 0:
                     resultados_merge_sort[0] = -1
@@ -151,7 +151,7 @@ def evaluar_rendimiento_10k():
         print("✓ Evaluación completada\n")
         
     except Exception as e:
-        print(f"❌ Error al cargar los datos: {e}")
+        print(f"Error al cargar los datos: {e}")
 
 
 def evaluar_rendimiento_100k():
@@ -191,7 +191,7 @@ def evaluar_rendimiento_100k():
                 print(f"{tiempo:.2f} ms")
                 
             except Exception as e:
-                print(f"❌ Error: {e}")
+                print(f"Error: {e}")
                 # Almacenar -1 para indicar error
                 if i == 0:
                     resultados_merge_sort[1] = -1
@@ -207,7 +207,7 @@ def evaluar_rendimiento_100k():
         print("✓ Evaluación completada\n")
         
     except Exception as e:
-        print(f"❌ Error al cargar los datos: {e}")
+        print(f"Error al cargar los datos: {e}")
 
 
 def evaluar_rendimiento_1m():
@@ -247,7 +247,7 @@ def evaluar_rendimiento_1m():
                 print(f"{tiempo:.2f} ms")
                 
             except Exception as e:
-                print(f"❌ Error: {e}")
+                print(f"Error: {e}")
                 # Almacenar -1 para indicar error
                 if i == 0:
                     resultados_merge_sort[2] = -1
@@ -263,7 +263,7 @@ def evaluar_rendimiento_1m():
         print("✓ Evaluación completada\n")
         
     except Exception as e:
-        print(f"❌ Error al cargar los datos: {e}")
+        print(f"Error al cargar los datos: {e}")
 
 
 def exportar_resultados_json():
@@ -319,7 +319,7 @@ def exportar_resultados_json():
         print(f"✓ Resultados exportados a: {ruta_archivo}")
         
     except Exception as e:
-        print(f"❌ Error al exportar resultados a JSON: {e}")
+        print(f"Error al exportar resultados a JSON: {e}")
 
 
 def mostrar_resultados():

@@ -1,3 +1,5 @@
+package compilado.search;
+
 import java.util.Scanner;
 
 public class BinarySearch {

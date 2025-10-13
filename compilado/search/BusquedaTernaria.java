@@ -1,3 +1,5 @@
+package compilado.search;
+
 public class BusquedaTernaria {
 
     // Método para realizar la búsqueda ternaria

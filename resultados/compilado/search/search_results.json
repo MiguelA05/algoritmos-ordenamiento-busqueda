@@ -1,0 +1,27 @@
+{
+  "metadata": {
+    "timestamp": "2025-10-13 15:15:42",
+    "language": "Java",
+    "version": "1.0",
+    "description": "Resultados de rendimiento de algoritmos de busqueda"
+  },
+  "results": {
+    "BinarySearch": {
+      "10k_elements": 0.0185,
+      "100k_elements": 0.018,
+      "1M_elements": 0.0402
+    },
+    "BusquedaTernaria": {
+      "10k_elements": 0.0194,
+      "100k_elements": 0.0183,
+      "1M_elements": 0.0496
+    },
+    "JumpSearch": {
+      "10k_elements": 0.0299,
+      "100k_elements": 0.045,
+      "1M_elements": 0.3539
+    }
+  },
+  "units": "milliseconds",
+  "note": "Tiempos de ejecución medidos con System.nanoTime()"
+}
